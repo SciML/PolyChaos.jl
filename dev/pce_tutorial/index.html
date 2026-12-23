@@ -29,9 +29,9 @@ myops</code></pre><pre class="documenter-example-output"><code class="nohighligh
 
 [evaluate(degree, points, gaussian) for degree in degrees]</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">4-element Vector{Vector{Float64}}:
  [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
- [-0.9381710148474768, -0.6351732102106886, -0.5443851152443979, 0.48248413152892056, -0.9339673998049978, -0.6255602923364609, -0.9112182927867732, 1.0497795226503492, -0.9935566493514846, -0.8665767956080571]
- [2.6328489124898518, 0.9441378478121062, 0.47389561467724817, -3.697145588938466, 2.6081647031185, 0.8935668486939222, 2.4751919482563345, -5.097081044425401, 2.961381412876487, 2.217262525118557]
- [-12.274801657919772, -0.5307153276448124, 2.4834747467049008, 22.003541054545725, -12.093649633322785, -0.20079122060498733, -11.122356254019103, 22.828482777871983, -14.71067170482341, -9.260606907690837]</code></pre><h2 id="Finding-PCE-Coefficients"><a class="docs-heading-anchor" href="#Finding-PCE-Coefficients">Finding PCE Coefficients</a><a id="Finding-PCE-Coefficients-1"></a><a class="docs-heading-anchor-permalink" href="#Finding-PCE-Coefficients" title="Permalink"></a></h2><p>Having constructed the orthogonal bases, the question remains how to find the PCE coefficients for the common random variables. Every random variable can be characterized exactly by two PCE coefficients. For a Gaussian random variable, this is familiar: the mean and the variance suffice to describe a Gaussian random variable entirely. The same is true for any random variable of finite variance given the right basis. The function <code>convert2affinePCE</code> provides the first two PCE coefficients (hence the name affine) for the common random variables.</p><h3 id="Gaussian"><a class="docs-heading-anchor" href="#Gaussian">Gaussian</a><a id="Gaussian-1"></a><a class="docs-heading-anchor-permalink" href="#Gaussian" title="Permalink"></a></h3><p>Given the Gaussian random variable <span>$\mathsf{x} \sim \mathcal{N}(\mu, \sigma^2)$</span> with <span>$\sigma &gt; 0$</span>, the affine PCE coefficients are</p><pre><code class="language-julia hljs"># Gaussian
+ [-0.6138447084913806, 1.1046903525654166, -0.8231272274575336, -0.621425489689251, -0.9969452798283488, -0.8509160813174447, 1.183400528383301, -0.6035632429490116, 0.9787637102401718, -0.398095737543086]
+ [0.8321841601083906, -5.198420635210562, 1.970047342412061, 0.8718715979925296, 2.98168101028542, 2.127722502714415, -5.333165302955328, 0.7785415600351744, -4.9570764404775804, -0.24913683357768224]
+ [0.19783137785656368, 22.5884357266054, -7.504451616725806, -0.0596701423978816, -14.862677533501047, -8.621300340046677, 22.153245445570192, 0.5445273663613319, 23.059640472112598, 6.869423830650747]</code></pre><h2 id="Finding-PCE-Coefficients"><a class="docs-heading-anchor" href="#Finding-PCE-Coefficients">Finding PCE Coefficients</a><a id="Finding-PCE-Coefficients-1"></a><a class="docs-heading-anchor-permalink" href="#Finding-PCE-Coefficients" title="Permalink"></a></h2><p>Having constructed the orthogonal bases, the question remains how to find the PCE coefficients for the common random variables. Every random variable can be characterized exactly by two PCE coefficients. For a Gaussian random variable, this is familiar: the mean and the variance suffice to describe a Gaussian random variable entirely. The same is true for any random variable of finite variance given the right basis. The function <code>convert2affinePCE</code> provides the first two PCE coefficients (hence the name affine) for the common random variables.</p><h3 id="Gaussian"><a class="docs-heading-anchor" href="#Gaussian">Gaussian</a><a id="Gaussian-1"></a><a class="docs-heading-anchor-permalink" href="#Gaussian" title="Permalink"></a></h3><p>Given the Gaussian random variable <span>$\mathsf{x} \sim \mathcal{N}(\mu, \sigma^2)$</span> with <span>$\sigma &gt; 0$</span>, the affine PCE coefficients are</p><pre><code class="language-julia hljs"># Gaussian
 μ, σ = 2.0, 0.2
 pce_gaussian = convert2affinePCE(μ, σ, gaussian)</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">2-element Vector{Float64}:
  2.0
@@ -53,89 +53,89 @@ N = 1000
 ξ_gaussian = sampleMeasure(N, myops[&quot;gaussian&quot;])
 samples_gaussian = evaluatePCE(pce_gaussian, ξ_gaussian, myops[&quot;gaussian&quot;])
 # samplePCE(N,pce_gaussian,myops[&quot;gaussian&quot;])</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">1000-element Vector{Float64}:
- 1.5686507031191188
- 2.086410925820358
- 1.7681958097329984
- 1.8951215186991173
- 2.333535531935084
- 1.975422346331586
- 2.095188411406222
- 1.9716038553463677
- 1.7762287842679214
- 2.0293050008413025
+ 1.6404483552229148
+ 1.4754380905037894
+ 1.9810709731479539
+ 1.899654844169536
+ 2.0379786022397317
+ 2.2078463538255066
+ 1.9726979314877033
+ 2.0001006130879375
+ 2.068755640263815
+ 1.9996032553531216
  ⋮
- 1.7946424092347855
- 2.0348448171314293
- 1.7831550154993567
- 1.8738229519509753
- 2.0801946005079097
- 2.365357387717458
- 2.159304634038577
- 2.168073022861307
- 1.8919901631598155</code></pre><h3 id="Uniform-3"><a class="docs-heading-anchor" href="#Uniform-3">Uniform</a><a class="docs-heading-anchor-permalink" href="#Uniform-3" title="Permalink"></a></h3><pre><code class="language-julia hljs">ξ_uniform = sampleMeasure(N, myops[&quot;uniform01&quot;])
+ 2.2974484324509765
+ 1.8393150679129995
+ 1.615752172164115
+ 1.9957106354677843
+ 1.8595883529551234
+ 2.129853399598954
+ 2.060615160119114
+ 2.1379543867910034
+ 2.413500985158433</code></pre><h3 id="Uniform-3"><a class="docs-heading-anchor" href="#Uniform-3">Uniform</a><a class="docs-heading-anchor-permalink" href="#Uniform-3" title="Permalink"></a></h3><pre><code class="language-julia hljs">ξ_uniform = sampleMeasure(N, myops[&quot;uniform01&quot;])
 samples_uniform = evaluatePCE(pce_uniform, ξ_uniform, myops[&quot;uniform01&quot;])
 # samples_uniform = samplePCE(N,pce_uniform,myops[&quot;uniform01&quot;])</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">1000-element Vector{Float64}:
- 2.0297392993215246
- 1.8276893988326162
- 2.147984840614564
- 1.7133271379034447
- 1.749376838370344
- 2.274785403822031
- 2.0734087334165174
- 1.7426430391100547
- 2.2225736466710195
- 2.3364133869689354
+ 1.8740076788850477
+ 2.012146420616578
+ 1.9945853165650709
+ 2.2301988215452884
+ 1.7482030994190965
+ 2.22780454651163
+ 2.0618242502215276
+ 2.098714680977058
+ 1.758219893210061
+ 2.175761201527802
  ⋮
- 1.8521292160421183
- 1.687531658642378
- 1.7112547904818876
- 1.6619508978786994
- 1.9830060666356966
- 2.077836341569736
- 2.199424390060068
- 1.9062671216162752
- 2.0223316647403076</code></pre><h3 id="Beta-3"><a class="docs-heading-anchor" href="#Beta-3">Beta</a><a class="docs-heading-anchor-permalink" href="#Beta-3" title="Permalink"></a></h3><pre><code class="language-julia hljs">ξ_beta = sampleMeasure(N, myops[&quot;beta01&quot;])
+ 2.2485157919349454
+ 1.72284618795894
+ 2.2406537304953633
+ 1.6635930550813969
+ 2.1933853047591882
+ 1.8855132947915112
+ 1.8412830162126403
+ 2.0051160950133915
+ 2.321131241044162</code></pre><h3 id="Beta-3"><a class="docs-heading-anchor" href="#Beta-3">Beta</a><a class="docs-heading-anchor-permalink" href="#Beta-3" title="Permalink"></a></h3><pre><code class="language-julia hljs">ξ_beta = sampleMeasure(N, myops[&quot;beta01&quot;])
 samples_beta = evaluatePCE(pce_beta, ξ_beta, myops[&quot;beta01&quot;])
 # samples_beta = samplePCE(N,pce_beta,myops[&quot;beta01&quot;])</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">1000-element Vector{Float64}:
- 1.8484304896310686
- 2.085259576493009
- 1.7161706091348845
- 2.1913928385562684
- 2.1320423521804583
- 2.2551029937873164
- 1.778535473429506
- 2.2407222225989027
- 2.500316001437626
- 1.835748128880963
+ 1.968805952550389
+ 1.9524066580379014
+ 1.8466472897551882
+ 2.183716221389217
+ 2.395091476197641
+ 2.0260721485883217
+ 2.164540207816734
+ 1.922289080893993
+ 1.8781848665116385
+ 2.2170682784730777
  ⋮
- 2.14360974812337
- 1.8782566102969176
- 1.7070321754107252
- 2.3887006424647264
- 2.025561683921169
- 1.6948610595415172
- 2.085827087917798
- 2.008560301335272
- 2.0248239483982036</code></pre><h3 id="Logistic-3"><a class="docs-heading-anchor" href="#Logistic-3">Logistic</a><a class="docs-heading-anchor-permalink" href="#Logistic-3" title="Permalink"></a></h3><pre><code class="language-julia hljs">ξ_logistic = sampleMeasure(N, myops[&quot;logistic&quot;])
+ 1.8053323947012865
+ 2.27502079058003
+ 1.803039514252056
+ 1.8744035279753382
+ 2.179422581131653
+ 2.0747439096746887
+ 2.0635798224045296
+ 2.4072218195311925
+ 2.3901561132010825</code></pre><h3 id="Logistic-3"><a class="docs-heading-anchor" href="#Logistic-3">Logistic</a><a class="docs-heading-anchor-permalink" href="#Logistic-3" title="Permalink"></a></h3><pre><code class="language-julia hljs">ξ_logistic = sampleMeasure(N, myops[&quot;logistic&quot;])
 samples_logistic = evaluatePCE(pce_logistic, ξ_logistic, myops[&quot;logistic&quot;])
 # samples_logistic = samplePCE(N,pce_logistic,myops[&quot;logistic&quot;])</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">1000-element Vector{Float64}:
- 2.169639278391546
- 1.8580318300824141
- 2.0740949340236985
- 1.9276796891781822
- 1.8264346890068062
- 1.872973496443031
- 1.8120348560552495
- 2.361320944695578
- 1.8591009646079015
- 2.030357390901877
+ 1.9954641182183606
+ 1.8139942321585187
+ 1.9380561504163107
+ 1.7999063711884729
+ 2.130580413461371
+ 2.0685666199836215
+ 2.147337806496229
+ 2.030796666422637
+ 1.7484470201799762
+ 1.8067344782712706
  ⋮
- 2.0566163386671796
- 2.296199083819767
- 1.9139915601227824
- 1.6755665315233514
- 1.9296735335628266
- 1.3949525913904672
- 2.1121779018956945
- 2.083075373834841
- 2.1019167345491243</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../scalar_products/">« Computation of Scalar Products</a><a class="docs-footer-nextpage" href="../chi_squared_k1/">Chi Squared, One DOF »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 22 December 2026 20:14">Tuesday 22 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+ 2.1477934487354386
+ 1.8718538002449576
+ 1.9677671995518304
+ 2.1016210194936185
+ 1.9782303420584786
+ 2.1299895410532725
+ 2.0435545335362604
+ 1.9923631917440663
+ 2.0759805030922114</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../scalar_products/">« Computation of Scalar Products</a><a class="docs-footer-nextpage" href="../chi_squared_k1/">Chi Squared, One DOF »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 23 December 2026 03:48">Wednesday 23 December 2026</span>. Using Julia version 1.13.5.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
