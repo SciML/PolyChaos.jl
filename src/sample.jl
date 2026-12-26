@@ -167,8 +167,6 @@ function _simple_constructor(f::Function)
             Y = Y[1:idx]
             if length(Y) > 2
                 Y[2:(end - 1)] .*= 2
-            elseif length(Y) == 2
-                # No middle elements
             end
             break
         end
