@@ -931,7 +931,3 @@ struct MultiOrthoPoly{M, Q, V <: AbstractVector} <: AbstractOrthoPoly{M, Q}
         )
     end
 end
-
-function _hasfield(op::AbstractOrthoPoly, name::Symbol)
-    return name in fieldnames(op)
-end
