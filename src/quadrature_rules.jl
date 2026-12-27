@@ -45,7 +45,7 @@ function fejer2(n::Integer)
     @assert n >= 2
     N = 1:2:(n - 1)
     m = n - length(N)
-    v0 = push!(push!(map(x -> 2 / x / (x - 2.0), N), 1 / last(N)), zeros(m)...)
+    v0 = append!(push!(map(x -> 2 / x / (x - 2.0), N), 1 / last(N)), zeros(m))
     @inbounds v2 = -v0[1:n] - v0[(n + 1):-1:2]
     wf2 = real(ifft(v2))
     return map(x -> cos(x * pi / n), 0:n), push!(wf2, first(wf2))
@@ -69,7 +69,7 @@ function clenshaw_curtis(n::Integer)
     N = 1:2:(n - 1)
     l = length(N)
     m = n - l
-    v0 = push!(push!(map(x -> 2 / x / (x - 2.0), N), 1 / last(N)), zeros(m)...)
+    v0 = append!(push!(map(x -> 2 / x / (x - 2.0), N), 1 / last(N)), zeros(m))
     @inbounds v2 = -v0[1:n] - v0[(n + 1):-1:2]
     g0 = -ones(Float64, n)
     g0[1 + l] += n

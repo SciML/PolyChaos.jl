@@ -1,11 +1,13 @@
 [deps]
 Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 PolyChaos = "8d666b04-775d-5f6e-b778-5ac7c70f65a3"
 SciMLTesting = "09d9d899-5365-40a9-917a-5f67fddea283"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [compat]
 Aqua = "0.8"
+JET = "0.9.18, 0.10, 0.11, 0.12, 0.13"
 PolyChaos = "2.2.0"
 SciMLTesting = "2.4"
 Test = "1"

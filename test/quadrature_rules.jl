@@ -40,6 +40,15 @@ end
     end
 end
 
+@testset "Fejer2 and Clenshaw-Curtis at large orders" begin
+    for quadrature in (fejer2, clenshaw_curtis), n in (1023, 1024)
+        x, w = quadrature(n)
+        @test length(x) == length(w) == n + 1
+        @test sum(w) ≈ 2
+        @test sum(w .* x .^ 4) ≈ 2 / 5
+    end
+end
+
 @time @testset "Gauss" begin
     data1 = open("dataQuadratureRules/logHigh.txt")
     d1 = reshape(parse.(Float64, readlines(data1)), :, 2)
