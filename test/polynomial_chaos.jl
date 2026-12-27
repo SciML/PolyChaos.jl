@@ -74,3 +74,30 @@ Random.seed!(1234)
         @test isapprox(sigma, std(evals); atol = 1.0e-2)
     end
 end
+
+@testset "Variance from a product basis" begin
+    op = MultiOrthoPoly([LegendreOrthoPoly(2; Nrec = 4), GaussOrthoPoly(2; Nrec = 4)], 2)
+    coefficients = zeros(dim(op))
+    for (i, indices) in enumerate(eachrow(op.ind))
+        coefficients[i] = if indices == [0, 0]
+            11.0
+        elseif indices == [0, 2] || indices == [1, 1]
+            3.0
+        else
+            0.0
+        end
+    end
+    # The norms are 2 * 2! for (0, 2) and (2 / 3) * 1! for (1, 1).
+    expected = 9 * (4 + 2 / 3)
+    @test var(coefficients, op) ≈ expected
+    @test std(coefficients, op) ≈ sqrt(expected)
+    @test var(SVector(coefficients...), op) == var(coefficients, Tensor(2, op))
+    @test var(coefficients[1:3], op) == 0.0
+    @test_throws InconsistencyError var(zeros(dim(op) + 1), op)
+
+    noquad = MultiOrthoPoly([LegendreOrthoPoly(2; addQuadrature = false)], 2)
+    @test_throws InconsistencyError var(ones(3), noquad)
+
+    resize!(op.uni[1].quad.nodes, 2)
+    @test_throws InconsistencyError var(coefficients[1:3], op)
+end
