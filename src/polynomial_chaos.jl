@@ -541,7 +541,22 @@ end
 function var(x::AbstractVector, mop::MultiOrthoPoly)
     length(x) > size(mop.ind, 1) &&
         throw(InconsistencyError("cannot compute variance; too many PCE coefficients"))
-    return var(x, Tensor(2, mop))
+    any(op.quad isa EmptyQuad for op in mop.uni) &&
+        throw(InconsistencyError("at least one quadrature rule missing"))
+    α, β = coeffs(mop)
+    nodes, weights = nw(mop)
+    symmetric = issymmetric.(mop.uni)
+    norm_type = eltype(fieldtype(Tensor, :T))
+    norms = Vector{norm_type}(undef, size(mop.ind, 1) - 1)
+    variance_norms!(norms, α, β, nodes, weights, mop.ind, symmetric)
+    return sum(x[i]^2 * norms[i - 1] for i in 2:length(x))
+end
+
+function variance_norms!(norms, α, β, nodes, weights, ind, symmetric)
+    for i in eachindex(norms)
+        @inbounds norms[i] = computeSP([i, i], α, β, nodes, weights, ind; issymmetric = symmetric)
+    end
+    return norms
 end
 
 """
