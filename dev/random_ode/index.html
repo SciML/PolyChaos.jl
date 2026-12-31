@@ -50,63 +50,63 @@ xmc = [solve(ODEProblem((u, p, t) -&gt; aa * u, x0, (0, tend)); saveat = 0:Δt:t
        for aa in asmpl]
 xmc = hcat(xmc...);</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">301×5000 Matrix{Float64}:
  2.0       2.0       2.0       2.0       …  2.0       2.0       2.0
- 1.99148   1.99008   1.98743   1.98955      1.98907   1.98872   1.99036
- 1.98299   1.98022   1.97494   1.97915      1.97819   1.97751   1.98076
- 1.97454   1.9704    1.96253   1.96881      1.96738   1.96636   1.97121
- 1.96613   1.96063   1.9502    1.95852      1.95662   1.95527   1.96171
- 1.95775   1.95091   1.93794   1.94829   …  1.94593   1.94425   1.95225
- 1.9494    1.94124   1.92576   1.93811      1.93529   1.93329   1.94284
- 1.9411    1.93162   1.91366   1.92798      1.92471   1.92239   1.93347
- 1.93283   1.92204   1.90164   1.91791      1.91419   1.91155   1.92415
- 1.92459   1.91251   1.88969   1.90788      1.90372   1.90077   1.91487
+ 1.99177   1.989     1.98838   1.98933      1.9898    1.99061   1.99072
+ 1.98357   1.97805   1.97683   1.97871      1.97965   1.98127   1.98148
+ 1.9754    1.96717   1.96534   1.96816      1.96956   1.97198   1.97229
+ 1.96727   1.95635   1.95392   1.95766      1.95952   1.96272   1.96314
+ 1.95917   1.94559   1.94257   1.94721   …  1.94952   1.95351   1.95403
+ 1.9511    1.93488   1.93128   1.93682      1.93958   1.94434   1.94496
+ 1.94307   1.92424   1.92006   1.92649      1.92969   1.93522   1.93594
+ 1.93507   1.91365   1.90891   1.91621      1.91985   1.92614   1.92695
+ 1.92711   1.90312   1.89782   1.90598      1.91006   1.9171    1.91801
  ⋮                                       ⋱                      
- 0.574739  0.468564  0.317386  0.433139     0.403533  0.383692  0.487676
- 0.57229   0.466241  0.315391  0.430876     0.401327  0.381529  0.485325
- 0.569851  0.463929  0.313409  0.428624     0.399133  0.379377  0.482985
- 0.567423  0.461629  0.31144   0.426385  …  0.396951  0.377238  0.480656
- 0.565005  0.459341  0.309483  0.424157     0.394781  0.375111  0.478339
- 0.562597  0.457064  0.307538  0.42194      0.392623  0.372996  0.476032
- 0.5602    0.454798  0.305605  0.419735     0.390477  0.370893  0.473737
- 0.557813  0.452543  0.303685  0.417542     0.388342  0.368802  0.471453
- 0.555436  0.450299  0.301776  0.41536   …  0.386219  0.366723  0.46918</code></pre><p>Now we can compare the Monte Carlo mean and standard deviation to the expression from PCE for every time instant.</p><pre><code class="language-julia hljs">[Statistics.mean(xmc, dims = 2) - mean_pce Statistics.std(xmc, dims = 2) - std_pce]</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">301×2 Matrix{Float64}:
- 0.0          0.0
- 9.1725e-7    1.38749e-5
- 1.83914e-6   2.7591e-5
- 2.76556e-6   4.11498e-5
- 3.69636e-6   5.45525e-5
- 4.63139e-6   6.78006e-5
- 5.5705e-6    8.08954e-5
- 6.51355e-6   9.38383e-5
- 7.46039e-6   0.000106631
- 8.41087e-6   0.000119274
- ⋮            
- 0.000192402  0.000792888
- 0.000192521  0.000791287
- 0.000192637  0.000789681
- 0.000192749  0.00078807
- 0.000192857  0.000786455
- 0.000192961  0.000784836
- 0.000193061  0.000783212
- 0.000193158  0.000781585
- 0.000193251  0.000779953</code></pre><p>Clearly, the accuracy of PCE deteriorates over time. Possible remedies are to increase the dimension of PCE, and to tweak the tolerances of the integrator.</p><p>Finally, we compare whether the samples follow a log-normal distribution, and compare the result to the analytic mean and standard deviation.</p><pre><code class="language-julia hljs">logx_pce = [log.(evaluatePCE(x_, ξ, opq)) for x_ in x]
+ 0.599628  0.399425  0.364828  0.41936      0.449467  0.506439  0.514314
+ 0.59716   0.397228  0.362709  0.417123     0.447175  0.504062  0.511928
+ 0.594701  0.395042  0.360601  0.414897     0.444894  0.501697  0.509553
+ 0.592253  0.392869  0.358506  0.412683  …  0.442626  0.499342  0.507188
+ 0.589815  0.390708  0.356423  0.410481     0.440369  0.496999  0.504835
+ 0.587387  0.388558  0.354352  0.408291     0.438123  0.494667  0.502492
+ 0.584968  0.386421  0.352294  0.406113     0.435889  0.492345  0.500161
+ 0.58256   0.384295  0.350247  0.403946     0.433666  0.490035  0.49784
+ 0.580162  0.38218   0.348212  0.401791  …  0.431455  0.487735  0.49553</code></pre><p>Now we can compare the Monte Carlo mean and standard deviation to the expression from PCE for every time instant.</p><pre><code class="language-julia hljs">[Statistics.mean(xmc, dims = 2) - mean_pce Statistics.std(xmc, dims = 2) - std_pce]</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">301×2 Matrix{Float64}:
+  0.0           0.0
+ -4.97999e-6   -7.47227e-7
+ -9.91115e-6   -1.48956e-6
+ -1.47938e-5   -2.22704e-6
+ -1.96283e-5   -2.95967e-6
+ -2.4415e-5    -3.68747e-6
+ -2.91543e-5   -4.41044e-6
+ -3.38465e-5   -5.12862e-6
+ -3.8492e-5    -5.842e-6
+ -4.30912e-5   -6.55061e-6
+  ⋮            
+ -0.000349553  -7.09699e-5
+ -0.000349043  -7.08939e-5
+ -0.00034853   -7.08165e-5
+ -0.000348015  -7.07379e-5
+ -0.000347497  -7.06579e-5
+ -0.000346976  -7.05767e-5
+ -0.000346453  -7.04941e-5
+ -0.000345928  -7.04102e-5
+ -0.0003454    -7.03251e-5</code></pre><p>Clearly, the accuracy of PCE deteriorates over time. Possible remedies are to increase the dimension of PCE, and to tweak the tolerances of the integrator.</p><p>Finally, we compare whether the samples follow a log-normal distribution, and compare the result to the analytic mean and standard deviation.</p><pre><code class="language-julia hljs">logx_pce = [log.(evaluatePCE(x_, ξ, opq)) for x_ in x]
 [Statistics.mean.(logx_pce) - (log(x0) .+ μ * t) Statistics.std.(logx_pce) - σ * t]</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">301×2 Matrix{Float64}:
- 1.66533e-15  1.6655e-15
- 4.57459e-7   6.97737e-6
- 9.14907e-7   1.39547e-5
- 1.37235e-6   2.09321e-5
- 1.8298e-6    2.79095e-5
- 2.28726e-6   3.48869e-5
- 2.74473e-6   4.18642e-5
- 3.20221e-6   4.88416e-5
- 3.65967e-6   5.5819e-5
- 4.11713e-6   6.27963e-5
- ⋮            
- 0.000133857  0.00203721
- 0.000134319  0.00204418
- 0.00013478   0.00205116
- 0.000135239  0.00205813
- 0.000135698  0.00206511
- 0.000136156  0.00207209
- 0.000136614  0.00207906
- 0.000137071  0.00208604
- 0.000137528  0.00209302</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../chi_squared_k_greater1/">« Chi Squared, Several DOFs</a><a class="docs-footer-nextpage" href="../math/">Mathematical Background »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 29 December 2026 19:23">Tuesday 29 December 2026</span>. Using Julia version 1.13.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+  1.66533e-15   1.6655e-15
+ -2.50224e-6   -3.74848e-7
+ -5.0045e-6    -7.4969e-7
+ -7.50676e-6   -1.12453e-6
+ -1.0009e-5    -1.49937e-6
+ -1.25113e-5   -1.87422e-6
+ -1.50135e-5   -2.24908e-6
+ -1.75157e-5   -2.62393e-6
+ -2.0018e-5    -2.99878e-6
+ -2.25202e-5   -3.37363e-6
+  ⋮            
+ -0.000730377  -0.000109634
+ -0.000732875  -0.000110012
+ -0.000735374  -0.000110389
+ -0.000737874  -0.000110765
+ -0.000740375  -0.000111141
+ -0.000742876  -0.000111517
+ -0.000745379  -0.000111892
+ -0.000747881  -0.000112267
+ -0.000750383  -0.000112642</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../chi_squared_k_greater1/">« Chi Squared, Several DOFs</a><a class="docs-footer-nextpage" href="../math/">Mathematical Background »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 31 December 2026 17:46">Thursday 31 December 2026</span>. Using Julia version 1.13.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

@@ -20,15 +20,15 @@ julia&gt; size(coeffs(opq))
         pages = {arXiv:2004.03970},
 archivePrefix = {arXiv},
        eprint = {2004.03970},
-}</code></pre><p>Of course, you are more than welcome to partake in GitHub&#39;s gamification: starring and forking is much appreciated.</p><p>Enjoy.</p><h2 id="Reproducibility"><a class="docs-heading-anchor" href="#Reproducibility">Reproducibility</a><a id="Reproducibility-1"></a><a class="docs-heading-anchor-permalink" href="#Reproducibility" title="Permalink"></a></h2><details><summary>The documentation of this SciML package was built using these direct dependencies,</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr32"><span class="sgr1">Status</span></span> `~/_work/PolyChaos.jl/PolyChaos.jl/docs/Project.toml`
+}</code></pre><p>Of course, you are more than welcome to partake in GitHub&#39;s gamification: starring and forking is much appreciated.</p><p>Enjoy.</p><h2 id="Reproducibility"><a class="docs-heading-anchor" href="#Reproducibility">Reproducibility</a><a id="Reproducibility-1"></a><a class="docs-heading-anchor-permalink" href="#Reproducibility" title="Permalink"></a></h2><details><summary>The documentation of this SciML package was built using these direct dependencies,</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr32"><span class="sgr1">Status</span></span> `~/work/PolyChaos.jl/PolyChaos.jl/docs/Project.toml`
   <span class="sgr90">[1520ce14] </span>AbstractTrees v0.4.5
   <span class="sgr90">[0c46a032] </span>DifferentialEquations v8.1.2
   <span class="sgr90">[e30172f5] </span>Documenter v1.20.0
   <span class="sgr90">[28b8d3ca] </span>GR v0.73.31
   <span class="sgr90">[b964fa9f] </span>LaTeXStrings v1.4.1
   <span class="sgr90">[91a5bcdd] </span>Plots v1.41.11
-  <span class="sgr90">[8d666b04] </span>PolyChaos v2.2.3 `~/_work/PolyChaos.jl/PolyChaos.jl`
-  <span class="sgr90">[1fd47b50] </span>QuadGK v2.11.3
+  <span class="sgr90">[8d666b04] </span>PolyChaos v2.2.4 `~/work/PolyChaos.jl/PolyChaos.jl`
+  <span class="sgr90">[1fd47b50] </span>QuadGK v2.11.4
   <span class="sgr90">[276daf66] </span>SpecialFunctions v2.9.2
   <span class="sgr90">[37e2e46d] </span>LinearAlgebra v1.13.0</code></pre></details><details><summary>and using this machine and Julia version.</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi">Julia Version 1.13.6
 Commit e9123f2d814 (2026-12-28 16:20 UTC)
@@ -36,15 +36,11 @@ Build Info:
   Official https://julialang.org release
 Platform Info:
   OS: Linux (x86_64-linux-gnu)
-  CPU: 192 × AMD EPYC 9455 48-Core Processor
+  CPU: 4 × Intel(R) Xeon(R) 6975P-C
   WORD_SIZE: 64
-  LLVM: libLLVM-20.1.8 (ORCJIT, znver5)
+  LLVM: libLLVM-20.1.8 (ORCJIT, graniterapids)
   GC: Built with stock GC
-Threads: 1 default, 1 interactive, 1 GC (on 4 virtual cores)
-Environment:
-  JULIA_CPU_THREADS = 4
-  JULIA_NUM_PRECOMPILE_TASKS = 4
-  JULIA_PKG_SERVER = http://pkg-cache.pkg-cache.svc.cluster.local</code></pre></details><details><summary>A more complete overview of all dependencies and their versions is also provided.</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr32"><span class="sgr1">Status</span></span> `~/_work/PolyChaos.jl/PolyChaos.jl/docs/Manifest.toml`
+Threads: 1 default, 1 interactive, 1 GC (on 4 virtual cores)</code></pre></details><details><summary>A more complete overview of all dependencies and their versions is also provided.</summary><pre class="documenter-example-output"><code class="nohighlight hljs ansi"><span class="sgr32"><span class="sgr1">Status</span></span> `~/work/PolyChaos.jl/PolyChaos.jl/docs/Manifest.toml`
   <span class="sgr90">[47edcb42] </span>ADTypes v1.25.2
   <span class="sgr90">[14f7f29c] </span>AMD v0.5.4
   <span class="sgr90">[a4c015fc] </span>ANSIColoredPrinters v0.0.1
@@ -56,7 +52,7 @@ Environment:
   <span class="sgr90">[66dad0bd] </span>AliasTables v1.1.3
   <span class="sgr90">[4fba245c] </span>ArrayInterface v7.31.0
   <span class="sgr90">[b2a6c25c] </span>BinaryHeaps v1.2.0
-  <span class="sgr90">[70df07ce] </span>BracketingNonlinearSolve v1.17.0
+  <span class="sgr90">[70df07ce] </span>BracketingNonlinearSolve v1.17.1
   <span class="sgr90">[944b1d66] </span>CodecZlib v0.7.9
   <span class="sgr90">[35d6a980] </span>ColorSchemes v3.32.0
   <span class="sgr90">[3da002f7] </span>ColorTypes v0.12.6
@@ -67,7 +63,7 @@ Environment:
   <span class="sgr90">[bbf7d656] </span>CommonSubexpressions v0.3.1
   <span class="sgr90">[34da2185] </span>Compat v4.18.1
   <span class="sgr90">[a33af91c] </span>CompositionsBase v0.1.2
-  <span class="sgr90">[2569d6c7] </span>ConcreteStructs v0.2.11
+  <span class="sgr90">[2569d6c7] </span>ConcreteStructs v0.2.12
   <span class="sgr90">[187b0558] </span>ConstructionBase v1.6.1
   <span class="sgr90">[d38c429a] </span>Contour v0.6.3
   <span class="sgr90">[a8cc5b0e] </span>Crayons v4.2.0
@@ -114,13 +110,13 @@ Environment:
   <span class="sgr90">[692b3bcd] </span>JLLWrappers v1.8.0
   <span class="sgr90">[682c06a0] </span>JSON v1.15.0
   <span class="sgr90">[ba0b0d4f] </span>Krylov v0.10.14
-  <span class="sgr90">[2faa5264] </span>LHLFactorization v2.6.1
+  <span class="sgr90">[2faa5264] </span>LHLFactorization v2.6.2
   <span class="sgr90">[b964fa9f] </span>LaTeXStrings v1.4.1
 <span class="sgr33">⌅</span> <span class="sgr90">[23fbe1c1] </span>Latexify v0.16.18
   <span class="sgr90">[0e77f7df] </span>LazilyInitializedFields v1.3.0
   <span class="sgr90">[21706172] </span>LazyJLLWrappers v1.2.8
   <span class="sgr90">[87fe0de2] </span>LineSearch v0.1.26
-  <span class="sgr90">[7ed4a6bd] </span>LinearSolve v5.26.11
+  <span class="sgr90">[7ed4a6bd] </span>LinearSolve v5.26.16
   <span class="sgr90">[2ab3a3ac] </span>LogExpFunctions v1.0.6
   <span class="sgr90">[e6f89c97] </span>LoggingExtras v1.3.0
   <span class="sgr90">[1914dd2f] </span>MacroTools v0.5.17
@@ -131,9 +127,9 @@ Environment:
   <span class="sgr90">[46d2c3a1] </span>MuladdMacro v0.2.9
   <span class="sgr90">[77ba4419] </span>NaNMath v1.2.0
   <span class="sgr90">[8913a72c] </span>NonlinearSolve v4.34.2
-  <span class="sgr90">[be0214bd] </span>NonlinearSolveBase v2.59.6
+  <span class="sgr90">[be0214bd] </span>NonlinearSolveBase v2.60.0
   <span class="sgr90">[5959db7a] </span>NonlinearSolveFirstOrder v2.11.5
-  <span class="sgr90">[9a2c21bd] </span>NonlinearSolveQuasiNewton v1.17.2
+  <span class="sgr90">[9a2c21bd] </span>NonlinearSolveQuasiNewton v1.17.3
   <span class="sgr90">[26075421] </span>NonlinearSolveSpectralMethods v1.9.1
   <span class="sgr90">[bac558e1] </span>OrderedCollections v2.0.3
   <span class="sgr90">[1dea7af3] </span>OrdinaryDiffEq v7.8.4
@@ -152,14 +148,14 @@ Environment:
   <span class="sgr90">[ccf2f8ad] </span>PlotThemes v3.3.0
 <span class="sgr33">⌅</span> <span class="sgr90">[995b91a9] </span>PlotUtils v1.5.2
   <span class="sgr90">[91a5bcdd] </span>Plots v1.41.11
-  <span class="sgr90">[8d666b04] </span>PolyChaos v2.2.3 `~/_work/PolyChaos.jl/PolyChaos.jl`
+  <span class="sgr90">[8d666b04] </span>PolyChaos v2.2.4 `~/work/PolyChaos.jl/PolyChaos.jl`
   <span class="sgr90">[d236fae5] </span>PreallocationTools v1.8.0
   <span class="sgr90">[aea7be01] </span>PrecompileTools v1.4.0
   <span class="sgr90">[21216c6a] </span>Preferences v1.6.1
   <span class="sgr90">[08abe8d2] </span>PrettyTables v3.5.1
   <span class="sgr90">[43287f4e] </span>PtrArrays v1.4.0
   <span class="sgr90">[0c0d3e7f] </span>PureKLU v1.8.1
-  <span class="sgr90">[1fd47b50] </span>QuadGK v2.11.3
+  <span class="sgr90">[1fd47b50] </span>QuadGK v2.11.4
   <span class="sgr90">[a3311ec8] </span>ReactantCore v0.1.29
   <span class="sgr90">[3cdcf5f2] </span>RecipesBase v1.4.0
   <span class="sgr90">[01d81517] </span>RecipesPipeline v0.6.12
@@ -170,12 +166,12 @@ Environment:
   <span class="sgr90">[ae029012] </span>Requires v1.3.1
   <span class="sgr90">[9fe22ead] </span>RespecializeParams v1.3.1
   <span class="sgr90">[79098fc4] </span>Rmath v0.9.0
-  <span class="sgr90">[f2b01f46] </span>Roots v3.0.18
+  <span class="sgr90">[f2b01f46] </span>Roots v3.0.19
   <span class="sgr90">[7e49a35a] </span>RuntimeGeneratedFunctions v0.5.29
-  <span class="sgr90">[0bca4576] </span>SciMLBase v3.63.11
+  <span class="sgr90">[0bca4576] </span>SciMLBase v3.65.0
   <span class="sgr90">[19f34311] </span>SciMLJacobianOperators v0.1.21
   <span class="sgr90">[a6db7da4] </span>SciMLLogging v2.1.2
-  <span class="sgr90">[c0aeaf25] </span>SciMLOperators v1.32.0
+  <span class="sgr90">[c0aeaf25] </span>SciMLOperators v1.32.2
   <span class="sgr90">[431bcebd] </span>SciMLPublic v1.3.2
   <span class="sgr90">[53ae85a6] </span>SciMLStructures v1.10.7
   <span class="sgr90">[6c6a2e73] </span>Scratch v1.3.0
@@ -341,4 +337,4 @@ Environment:
   <span class="sgr90">[8e850b90] </span>libblastrampoline_jll v5.15.0+0
   <span class="sgr90">[8e850ede] </span>nghttp2_jll v1.72.0+0
   <span class="sgr90">[3f19e933] </span>p7zip_jll v17.8.5+0
-<span class="sgr36"><span class="sgr1">Info</span></span> Packages marked with <span class="sgr33">⌅</span> have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`</code></pre></details><p>You can also download the <a href="https://github.com/SciML/PolyChaos.jl/tree/gh-pages/v2.2.3/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/PolyChaos.jl/tree/gh-pages/v2.2.3/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="type_hierarchy/">Type Hierarchy »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Tuesday 29 December 2026 19:23">Tuesday 29 December 2026</span>. Using Julia version 1.13.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+<span class="sgr36"><span class="sgr1">Info</span></span> Packages marked with <span class="sgr33">⌅</span> have new versions available but compatibility constraints restrict them from upgrading. To see why use `status --outdated -m`</code></pre></details><p>You can also download the <a href="https://github.com/SciML/PolyChaos.jl/tree/gh-pages/v2.2.4/assets/Manifest.toml">manifest</a> file and the <a href="https://github.com/SciML/PolyChaos.jl/tree/gh-pages/v2.2.4/assets/Project.toml">project</a> file.</p></article><nav class="docs-footer"><a class="docs-footer-nextpage" href="type_hierarchy/">Type Hierarchy »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 31 December 2026 17:46">Thursday 31 December 2026</span>. Using Julia version 1.13.6.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
